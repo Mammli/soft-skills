@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTTH Iman Troubleshooting | سامانه عیب‌ یابی با هوش مصنوعی </title>
+    <link rel="icon" type="image/png" href="./pics/912e59d9-75d8-4c71-ae0c-d35573487479.png">
+    <style>
+        :root {
+            --bg: #f4f6fa;
+            --panel: #fff;
+            --ink: #17243b;
+            --muted: #68758b;
+            --line: #e3e8f0;
+            --blue: #b91c1c;
+            --blue2: #7f1d1d;
+            --cyan: #fee2e2;
+            --green: #16845b;
+            --amber: #b66a08;
+            --red: #bd3c45;
+            --shadow: 0 12px 34px rgba(20, 35, 60, .07)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.8
+        }
+
+        header {
+            background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 38%, #ef4444 72%, #991b1b 100%);
+            color: white;
+            padding: 25px max(22px, calc((100% - 1180px)/2));
+            box-shadow: 0 8px 28px #7f1d1d25
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px
+        }
+
+        .logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: #ffffff20;
+            display: grid;
+            place-items: center;
+            font-size: 25px
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0
+        }
+
+        .sub {
+            color: #d6e8f8;
+            font-size: 13px;
+            margin-top: 3px
+        }
+
+        .tag {
+            font-size: 12px;
+            background: #ffffff20;
+            border: 1px solid #ffffff35;
+            padding: 6px 12px;
+            border-radius: 30px
+        }
+
+        main {
+            max-width: 1180px;
+            margin: 26px auto;
+            padding: 0 18px
+        }
+
+        .intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            flex-wrap: wrap
+        }
+
+        .intro h2 {
+            font-size: 19px;
+            margin: 0
+        }
+
+        .intro p {
+            margin: 3px 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(330px, .95fr);
+            gap: 20px;
+            align-items: start
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 21px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin: 0 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .step {
+            width: 27px;
+            height: 27px;
+            background: #e8f2fb;
+            color: var(--blue);
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 13px
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px
+        }
+
+        .field.full {
+            grid-column: 1/-1
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #4d5b70;
+            margin-bottom: 5px;
+            font-weight: bold
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #d9e1ec;
+            border-radius: 10px;
+            padding: 11px 12px;
+            font: inherit;
+            font-size: 13px;
+            background: #fff;
+            color: var(--ink);
+            outline: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #1769aa18
+        }
+
+        .hint {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-top: 18px
+        }
+
+        button {
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 17px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .15s
+        }
+
+        .primary {
+            background: linear-gradient(120deg, #b91c1c, #ef4444);
+            color: white;
+            box-shadow: 0 5px 14px #b91c1c25
+        }
+
+        .primary:hover {
+            background: var(--blue2)
+        }
+
+        .secondary {
+            background: #edf3f9;
+            color: #29435e
+        }
+
+        .ghost {
+            background: white;
+            border: 1px solid var(--line);
+            color: #53657b
+        }
+
+        .result-empty {
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--muted);
+            padding: 20px
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 8px
+        }
+
+        .result {
+            display: none
+        }
+
+        .status {
+            display: inline-flex;
+            padding: 5px 11px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 10px
+        }
+
+        .status.high {
+            background: #fdebed;
+            color: var(--red)
+        }
+
+        .status.medium {
+            background: #fff3df;
+            color: var(--amber)
+        }
+
+        .status.low {
+            background: #e6f6ef;
+            color: var(--green)
+        }
+
+        .result h2 {
+            font-size: 19px;
+            margin: 0 0 8px
+        }
+
+        .result p {
+            font-size: 13px;
+            color: #536176;
+            margin: 0 0 14px
+        }
+
+        .metric {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0
+        }
+
+        .metric div {
+            background: #f5f8fc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px
+        }
+
+        .metric small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .metric strong {
+            font-size: 14px
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            margin: 18px 0 7px
+        }
+
+        .recommend {
+            background: #f3f8fc;
+            border-right: 3px solid var(--blue);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin: 7px 0
+        }
+
+        .note {
+            font-size: 11px;
+            color: var(--muted);
+            background: #f7f9fc;
+            border-radius: 10px;
+            padding: 11px;
+            margin-top: 15px
+        }
+
+        .history {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-size: 12px
+        }
+
+        .history-item span:last-child {
+            color: var(--muted)
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 18px
+        }
+
+        @media(max-width:850px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .fields {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:520px) {
+            .fields {
+                grid-template-columns: 1fr
+            }
+
+            .field.full {
+                grid-column: auto
+            }
+
+            header {
+                padding: 20px
+            }
+
+            .card {
+                padding: 16px
+            }
+
+            .metric {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .no-print,
+            header .tag,
+            .intro {
+                display: none !important
+            }
+
+            main {
+                margin: 0;
+                max-width: none
+            }
+
+            .layout {
+                display: block
+            }
+
+            .card {
+                box-shadow: none;
+                break-inside: avoid
+            }
+
+            .result {
+                display: block !important
+            }
+        }
+
+        .navline {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap
+        }
+
+        .navline a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            padding: 6px 11px;
+            border: 1px solid #ffffff45;
+            border-radius: 30px;
+            background: #ffffff12
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 0 0 20px
+        }
+
+        .kpi {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow)
+        }
+
+        .kpi small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .kpi strong {
+            font-size: 23px;
+            display: block;
+            margin-top: 3px
+        }
+
+        .kpi em {
+            font-style: normal;
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .online-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #16a34a;
+            margin-left: 5px;
+            box-shadow: 0 0 0 4px #16a34a18
+        }
+
+        .topology {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            align-items: center;
+            gap: 7px;
+            margin-top: 12px
+        }
+
+        .node {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 6px;
+            text-align: center;
+            font-size: 12px
+        }
+
+        .node b {
+            display: block;
+            font-size: 13px
+        }
+
+        .link {
+            height: 2px;
+            background: linear-gradient(90deg, #dc2626, #fca5a5);
+            min-width: 15px
+        }
+
+        .searchbar {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0
+        }
+
+        .searchbar input {
+            flex: 1
+        }
+
+        .history-item {
+            align-items: center
+        }
+
+        .history-item .history-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        .history-item .history-meta small {
+            color: var(--muted)
+        }
+
+        .pill {
+            font-size: 10px;
+            border-radius: 20px;
+            padding: 3px 8px;
+            background: #fef2f2;
+            color: #991b1b;
+            white-space: nowrap
+        }
+
+        .chart-wrap {
+            height: 145px;
+            margin-top: 10px;
+            background: #fafbfc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 8px
+        }
+
+        .chart-wrap svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible
+        }
+
+        .field-note {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .danger-text {
+            color: var(--red)
+        }
+
+        .good-text {
+            color: var(--green)
+        }
+
+        @media(max-width:850px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:520px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px
+            }
+
+            .kpi {
+                padding: 11px
+            }
+
+            .kpi strong {
+                font-size: 19px
+            }
+
+            .topology {
+                gap: 3px
+            }
+
+            .node {
+                font-size: 10px;
+                padding: 9px 3px
+            }
+
+            .link {
+                min-width: 8px
+            }
+        }
+
+        @media print {
+
+            .dashboard,
+            .topology-card,
+            .history-card,
+            .guide-card {
+                break-inside: avoid
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="top">
+            <div class="brand">
+                <div class="logo"><img style="height: 100%; width: 100%;"
+                        src="./pics/912e59d9-75d8-4c71-ae0c-d35573487479.png" alt=""></div>
+                <div>
+                    <h1>FTTH Iman Troubleshooting</h1>
+                    <div class="sub">سامانه پایش و دستیار عیب‌یابی شبکه فیبر نوری</div>
+                </div>
+            </div>
+            <div class="tag">نسخه نمایشی 1.0 · Local Demo</div>
+        </div>
+        <nav class="navline"><a href="#dashboard">نمای کلی</a><a href="#analysis">تحلیل خط</a><a
+                href="#historyCard">سوابق مشترکین</a><a href="#guide">راهنمای فنی</a></nav>
+    </header>
+    <main>
+        <section id="dashboard" class="dashboard" aria-label="آمار سامانه">
+            <div class="kpi"><small>کل تحلیل‌های ذخیره‌شده</small><strong id="kTotal">۰</strong><em>در این مرورگر</em>
+            </div>
+            <div class="kpi"><small>وضعیت عادی</small><strong id="kHealthy" class="good-text">۰</strong><em>بدون هشدار
+                    جدی</em></div>
+            <div class="kpi"><small>نیازمند بررسی</small><strong id="kWarning">۰</strong><em>هشدار متوسط</em></div>
+            <div class="kpi"><small>بحرانی</small><strong id="kCritical" class="danger-text">۰</strong><em>نیازمند
+                    پیگیری فوری</em></div>
+        </section>
+        <div class="intro">
+            <div>
+                <h2>مرکز عملیات شبکه فیبر نوری</h2>
+                <p>وضعیت مشترک را ثبت کنید، تحلیل بگیرید و گزارش قابل پیگیری بسازید.</p>
+            </div>
+
+        </div>
+        <div class="card topology-card">
+            <div class="panel-head">
+                <h3 style="margin:0">نمای شماتیک مسیر سرویس</h3><span class="hint"><i class="online-dot"></i>نمای
+                    مفهومی؛ نه اتصال زنده به شبکه</span>
+            </div>
+            <div class="topology">
+                <div class="node"><b>OLT</b><span id="topOlt">پورت مرکزی</span></div>
+                <div class="link"></div>
+                <div class="node"><b>Splitter</b><span>شبکه توزیع نوری</span></div>
+                <div class="link"></div>
+                <div class="node"><b>ONT</b><span id="topOnt">تجهیز مشترک</span></div>
+            </div>
+        </div>
+        <div class="layout">
+            <section id="analysis">
+                <div class="card">
+                    <h3><span class="step">۱</span> اطلاعات مشترک و تجهیزات</h3>
+                    <div class="fields">
+                        <div class="field"><label for="subscriber">شناسه مشترک</label><input id="subscriber"
+                                placeholder="مثلاً 8912345678"></div>
+                        <div class="field"><label for="port">شناسه پورت / OLT</label><input id="port"
+                                placeholder="مثلاً 1-48"></div>
+                        <div class="field"><label for="ont">مدل یا شناسه ONT</label><input id="ont"
+                                placeholder="مثلاً HG8245Q2"></div>
+                        <div class="field"><label for="connection">وضعیت اتصال</label><select id="connection">
+                                <option value="up">متصل (Online)</option>
+                                <option value="down">قطع (Offline)</option>
+                                <option value="unstable">ناپایدار / قطع و وصل</option>
+                            </select></div>
+                        <div class="field"><label for="pon">وضعیت چراغ PON</label><select id="pon">
+                                <option value="unknown">نامشخص</option>
+                                <option value="on">روشن ثابت</option>
+                                <option value="blink">چشمک‌زن</option>
+                                <option value="off">خاموش</option>
+                            </select></div>
+                        <div class="field"><label for="los">وضعیت چراغ LOS</label><select id="los">
+                                <option value="unknown">نامشخص</option>
+                                <option value="off">خاموش</option>
+                                <option value="blink">چشمک‌زن</option>
+                            </select></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><span class="step">۲</span> مقادیر نوری و سوابق خط</h3>
+                    <div class="fields">
+                        <div class="field"><label for="rx">توان دریافتی ONT (dBm)</label><input id="rx" type="number"
+                                step="0.1" placeholder="مثلاً -28"></div>
+                        <div class="field"><label for="tx">توان ارسالی ONT (dBm) — اختیاری</label><input id="tx"
+                                type="number" step="0.1" placeholder="مثلاً 2.1"></div>
+                        <div class="field"><label for="outages">تعداد قطعی در ۷ روز اخیر</label><input id="outages"
+                                type="number" min="0" max="100" value="0"></div>
+                        <div class="field"><label for="otdr">نتیجه کلی تست OTDR</label><select id="otdr">
+                                <option value="unknown">تست انجام نشده / نامشخص</option>
+                                <option value="normal">بدون رخداد غیرعادی</option>
+                                <option value="event">رخداد یا افت غیرعادی مشاهده شده</option>
+                                <option value="break">احتمال قطعی کامل مسیر</option>
+                            </select></div>
+                        <div class="field"><label for="eventDistance">فاصله رخداد OTDR (متر) — اختیاری</label><input
+                                id="eventDistance" type="number" min="0" step="0.1" placeholder="مثلاً ۱۲۴۰"></div>
+                        <div class="field"><label for="eventLoss">مقدار افت رخداد (dB) — اختیاری</label><input
+                                id="eventLoss" type="number" min="0" step="0.01" placeholder="مثلاً ۰.۸"></div>
+                        <div class="field full"><label for="details">توضیحات تکنسین (اختیاری)</label><textarea
+                                id="details" rows="2"
+                                placeholder="مثلاً کانکتور کثیف، خم‌شدگی کابل یا وضعیت چراغ LOS..."></textarea></div>
+                    </div>
+                    <div class="actions no-print">
+                        <button class="primary" onclick="diagnose()">تحلیل و عیب‌یابی</button>
+                        <button class="ghost" onclick="resetForm()">پاک کردن فرم</button>
+                    </div>
+                </div>
+                <div id="historyCard" class="card history-card no-print">
+                    <div class="panel-head">
+                        <h3 style="margin:0"><span class="step">۳</span> سوابق تحلیل و مشترکین</h3><button class="ghost"
+                            onclick="clearHistory()">پاک‌کردن سوابق</button>
+                    </div>
+                    <div class="searchbar"><input id="historySearch" placeholder="جستجوی شناسه مشترک، پورت یا نتیجه..."
+                            oninput="renderHistory()"><select id="historyFilter" onchange="renderHistory()"
+                            style="max-width:125px">
+                            <option value="all">همه وضعیت‌ها</option>
+                            <option value="low">عادی</option>
+                            <option value="medium">هشدار</option>
+                            <option value="high">بحرانی</option>
+                        </select></div>
+                    <div id="history" class="history">
+                        <div class="hint">هنوز تحلیلی انجام نشده است.</div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="card">
+                    <h3><span class="step">۴</span> نتیجه عیب‌یابی</h3>
+                    <div id="empty" class="result-empty">
+                        <div>
+                            <div class="empty-icon">⌕</div><strong>آماده دریافت اطلاعات</strong>
+                            <div class="hint">پس از تکمیل فرم، دکمه «تحلیل و عیب‌یابی» را بزنید.</div>
+                        </div>
+                    </div>
+                    <div id="result" class="result">
+                        <span id="level" class="status medium">نیازمند بررسی</span>
+                        <h2 id="cause">نتیجه تحلیل</h2>
+                        <p id="summary"></p>
+                        <div class="metric">
+                            <div><small>توان دریافتی ONT (RX)</small><strong id="mrx">—</strong></div>
+                            <div><small>توان ارسالی ONT (TX)</small><strong id="mtx">—</strong></div>
+                            <div><small>وضعیت اتصال</small><strong id="mconn">—</strong></div>
+                            <div><small>قطعی در ۷ روز</small><strong id="mout">—</strong></div>
+                            <div><small>وضعیت OTDR</small><strong id="motdr">—</strong></div>
+                            <div><small>چراغ LOS / PON</small><strong id="mlights">—</strong></div>
+                        </div>
+                        <div class="section-title">روند توان دریافتی ثبت‌شده</div>
+                        <div id="rxChart" class="chart-wrap">
+                            <div class="hint">پس از چند تحلیل، روند RX نمایش داده می‌شود.</div>
+                        </div>
+                        <div class="section-title">علت‌ها و نشانه‌های محتمل</div>
+                        <div id="reasons"></div>
+                        <div class="section-title">اقدامات پیشنهادی برای تکنسین</div>
+                        <div id="actions"></div>
+                        <div class="note"><strong>محدودیت نسخه MVP:</strong> این نسخه از قواعد اولیه و آستانه‌های نمونه
+                            استفاده می‌کند و به OLT، ONT یا دستگاه OTDR واقعی متصل نیست. نتیجه، تشخیص قطعی نیست و باید
+                            با اندازه‌گیری و بررسی میدانی تأیید شود. آستانه توان نوری بسته به کلاس تجهیزات و طراحی شبکه
+                            متفاوت است.</div>
+                        <div class="actions no-print"><button class="secondary" onclick="window.print()">چاپ / ذخیره PDF
+                                گزارش</button><button class="ghost" onclick="copyReport()">کپی گزارش</button></div>
+                    </div>
+                </div>
+                <div id="guide" class="card guide-card">
+                    <h3>راهنمای سریع تفسیر توان نوری</h3>
+                    <div class="hint">این بازه‌ها صرفاً راهنمای اولیه برای نمونه نمایشی هستند؛ محدوده مجاز نهایی باید از
+                        مشخصات تجهیزات و طراحی شبکه استخراج شود.</div>
+                    <div class="history" style="margin-top:10px">
+                        <div class="history-item"><strong>حدود ‎-8 تا ‎-25 dBm</strong><span
+                                style="color:#16845b">معمولاً قابل قبول</span></div>
+                        <div class="history-item"><strong>کمتر از ‎-25 تا ‎-27 dBm</strong><span
+                                style="color:#b66a08">ضعیف / نیازمند بررسی</span></div>
+                        <div class="history-item"><strong>کمتر از ‎-27 dBm</strong><span style="color:#bd3c45">ضعیف
+                                شدید</span></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>این پروژه توسط محمد ایمان معصومی برای پروژه پایانی آماده شده است و با ❤ ساخته شده
+    </footer>
+    <script>
+        const STORE_KEY = 'ftthSmartCareHistoryV2';
+        let lastReport = '';
+        const $ = id => document.getElementById(id);
+        const fa = n => Number(n).toLocaleString('fa-IR');
+        function getHistory() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]') } catch (e) { return [] } }
+        function saveHistory(items) { localStorage.setItem(STORE_KEY, JSON.stringify(items.slice(0, 100))) }
+        function loadSample() {
+            $('subscriber').value = '۱۰۲۵۸۴'; $('port').value = '1/2/8'; $('ont').value = 'HG8245H'; $('connection').value = 'unstable';
+            $('pon').value = 'blink'; $('los').value = 'off'; $('rx').value = '-28.0'; $('tx').value = '2.1'; $('outages').value = '4'; $('otdr').value = 'event';
+            $('eventDistance').value = '1240'; $('eventLoss').value = '0.8'; $('details').value = 'مشترک از افت سرعت و قطع و وصل شدن اینترنت شکایت دارد.';
+            updateTopology();
+        }
+        function updateTopology() { $('topOlt').textContent = $('port').value || 'پورت مرکزی'; $('topOnt').textContent = $('ont').value || 'تجهیز مشترک' }
+        $('port').addEventListener('input', updateTopology); $('ont').addEventListener('input', updateTopology);
+        function resetForm() {
+            ['subscriber', 'port', 'ont', 'rx', 'tx', 'details', 'eventDistance', 'eventLoss'].forEach(id => $(id).value = '');
+            ['connection', 'pon', 'los', 'otdr'].forEach(id => $(id).selectedIndex = 0);
+            $('outages').value = '0'; $('empty').style.display = 'grid'; $('result').style.display = 'none'; lastReport = ''; updateTopology();
+        }
+        function diagnose() {
+            const rxRaw = $('rx').value, rx = Number(rxRaw), txRaw = $('tx').value, tx = txRaw === '' ? null : Number(txRaw), conn = $('connection').value;
+            const outages = Math.max(0, Number($('outages').value) || 0), otdr = $('otdr').value, los = $('los').value, pon = $('pon').value;
+            if (rxRaw === '' || !Number.isFinite(rx)) { alert('لطفاً مقدار توان دریافتی ONT را وارد کنید.'); $('rx').focus(); return }
+            if (txRaw !== '' && !Number.isFinite(tx)) { alert('مقدار TX معتبر نیست.'); $('tx').focus(); return }
+            let reasons = [], actions = [], severity = 'low', cause = 'وضعیت خط نسبتاً پایدار است', summary = 'بر اساس داده‌های واردشده، نشانه پررنگی از افت شدید توان نوری دیده نمی‌شود.';
+            if (rx < -27) { severity = 'high'; reasons.push('توان دریافتی بسیار ضعیف است و می‌تواند با افت زیاد در مسیر نوری مرتبط باشد.'); actions.push('کانکتورهای دو سر پچ‌کورد و ورودی ONT را با ابزار مناسب بررسی و تمیز کنید.', 'مسیر کابل، خم‌شدگی شدید، فشار مکانیکی و اتصالات میانی را بررسی کنید.', 'توان را با پاورمتر کالیبره اندازه‌گیری و با بودجه نوری طراحی مقایسه کنید.'); cause = 'احتمال افت شدید توان نوری'; summary = 'مقدار RX پایین است؛ سرویس در معرض قطعی یا ناپایداری قرار دارد.' }
+            else if (rx < -25) { severity = 'medium'; reasons.push('توان دریافتی ضعیف‌تر از محدوده راهنمای این نمونه است.'); actions.push('کانکتورها و پچ‌کوردها را بررسی و در صورت نیاز با ابزار مناسب تمیز کنید.', 'توان نوری را دوباره اندازه‌گیری و با محدوده طراحی مقایسه کنید.'); cause = 'احتمال افت توان نوری'; summary = 'توان دریافتی نیازمند بررسی است؛ حاشیه نوری را ارزیابی کنید.' }
+            if (conn === 'down') { severity = 'high'; reasons.push('ONT در وضعیت Offline گزارش شده است.'); actions.push('وضعیت چراغ LOS/PON و تغذیه برق ONT را بررسی کنید.', 'اتصال فیبر تا پریز نوری و پچ‌کورد را کنترل کنید.'); cause = 'قطع ارتباط مشترک (Offline)'; summary = 'ارتباط مشترک برقرار نیست؛ ابتدا وضعیت فیزیکی لینک و چراغ‌های ONT بررسی شود.' }
+            if (conn === 'unstable') { if (severity === 'low') severity = 'medium'; reasons.push('ناپایداری اتصال می‌تواند ناشی از اتصال ضعیف یا تغییرات مسیر نوری باشد.'); actions.push('سوابق زمان‌دار قطعی را با تغییرات توان نوری مقایسه کنید.'); if (cause === 'وضعیت خط نسبتاً پایدار است') cause = 'احتمال ناپایداری لینک' }
+            if (los === 'on' || los === 'blink') { severity = 'high'; reasons.push('چراغ LOS روشن یا چشمک‌زن گزارش شده؛ احتمال دریافت‌نشدن سیگنال نوری وجود دارد.'); actions.push('اتصال فیزیکی فیبر، کانکتورها، پچ‌کورد و مسیر تا اسپلیتر را بررسی کنید.', 'توان نوری را در نقطه ONT و در صورت امکان در نقاط میانی اندازه‌گیری کنید.'); cause = 'هشدار LOS در سمت مشترک'; summary = 'وضعیت LOS یک هشدار مهم فیزیکی است و باید مسیر نوری بررسی شود.' }
+            if (pon === 'off' && conn !== 'down') { if (severity === 'low') severity = 'medium'; reasons.push('چراغ PON خاموش گزارش شده است؛ وضعیت ثبت‌شده با اتصال پایدار همخوانی ندارد.'); actions.push('ثبت وضعیت چراغ‌ها را دوباره بررسی و وضعیت ثبت ONT در OLT را کنترل کنید.') }
+            if (outages >= 3) { if (severity === 'low') severity = 'medium'; reasons.push('تعداد قطعی‌های ثبت‌شده در هفت روز اخیر بالاست.'); actions.push('زمان رخدادها، تغییرات پورت و گزارش‌های قبلی مشترک را بررسی کنید.') }
+            if (otdr === 'event') { if (severity === 'low') severity = 'medium'; reasons.push('در تست OTDR رخداد یا افت غیرعادی گزارش شده است.'); actions.push('مکان رخداد، فاصله و مقدار افت را از روی Trace بررسی و با نقشه مسیر تطبیق دهید.') }
+            if (otdr === 'break') { severity = 'high'; reasons.push('نتیجه OTDR احتمال قطعی کامل مسیر را نشان می‌دهد.'); actions.push('محل احتمالی قطعی را با طول اندازه‌گیری‌شده مشخص و مسیر را میدانی بررسی کنید.', 'پس از تعمیر، تست OTDR و اندازه‌گیری توان نوری را تکرار کنید.'); cause = 'احتمال قطعی فیزیکی مسیر فیبر'; summary = 'نتیجه ثبت‌شده OTDR نیازمند بررسی فوری مسیر و محل احتمالی شکستگی است.' }
+            if (tx !== null) reasons.push('مقدار TX ثبت شد؛ تفسیر آن باید با کلاس ONT، مشخصات فرستنده و حدود مجاز سازنده انجام شود.');
+            if (!reasons.length) { reasons.push('توان RX در بازه راهنمای نمونه قرار دارد.', 'وضعیت اتصال و سوابق قطعی نشانه هشدار جدی نشان نمی‌دهند.'); actions.push('مقادیر را با محدوده طراحی واقعی شبکه مقایسه کنید.', 'در صورت تداوم شکایت، تست OTDR و بررسی تجهیزات سمت مرکز را انجام دهید.') }
+            const levels = { high: ['بحرانی', 'high'], medium: ['نیازمند بررسی', 'medium'], low: ['عادی', 'low'] };
+            const connText = { up: 'متصل', down: 'قطع', unstable: 'ناپایدار' }[conn], otdrText = { unknown: 'نامشخص', normal: 'عادی', event: 'رخداد غیرعادی', break: 'احتمال قطعی' }[otdr];
+            const lights = `LOS: ${{ unknown: 'نامشخص', off: 'خاموش', on: 'روشن', blink: 'چشمک‌زن' }[los]} / PON: ${{ unknown: 'نامشخص', on: 'روشن ثابت', blink: 'چشمک‌زن', off: 'خاموش' }[pon]}`;
+            $('level').className = 'status ' + levels[severity][1]; $('level').textContent = levels[severity][0]; $('cause').textContent = cause; $('summary').textContent = summary;
+            $('mrx').textContent = rx.toFixed(1) + ' dBm'; $('mtx').textContent = tx === null ? 'ثبت نشده' : tx.toFixed(1) + ' dBm'; $('mconn').textContent = connText; $('mout').textContent = fa(outages) + ' مورد'; $('motdr').textContent = otdrText; $('mlights').textContent = lights;
+            $('reasons').innerHTML = reasons.map(x => '<div class="recommend">' + esc(x) + '</div>').join('');
+            $('actions').innerHTML = actions.map((x, i) => '<div class="recommend">' + (i + 1) + '. ' + esc(x) + '</div>').join('');
+            $('empty').style.display = 'none'; $('result').style.display = 'block'; updateTopology();
+            const item = { id: Date.now(), subscriber: $('subscriber').value || 'بدون شناسه', port: $('port').value, ont: $('ont').value, rx, tx, conn, outages, otdr, severity, cause, summary, los, pon, lights, when: new Date().toISOString() };
+            const history = getHistory(); history.unshift(item); saveHistory(history); renderHistory(); updateStats(); renderChart(history.filter(x => x.subscriber === item.subscriber).slice(0, 8).reverse());
+            const eventDist = $('eventDistance').value, eventLoss = $('eventLoss').value;
+            lastReport = `گزارش عیب‌یابی FTTH SmartCare\nشناسه مشترک: ${item.subscriber}\nپورت / OLT: ${item.port || 'ثبت نشده'}\nمدل / شناسه ONT: ${item.ont || 'ثبت نشده'}\nتوان RX: ${rx.toFixed(1)} dBm\nتوان TX: ${tx === null ? 'ثبت نشده' : tx.toFixed(1) + ' dBm'}\nوضعیت اتصال: ${connText}\nچراغ‌ها: ${lights}\nقطعی ۷ روز: ${outages}\nOTDR: ${otdrText}\nفاصله رخداد: ${eventDist || 'ثبت نشده'} متر\nافت رخداد: ${eventLoss || 'ثبت نشده'} dB\nسطح اهمیت: ${levels[severity][0]}\nنتیجه: ${cause}\n${summary}\nعلت‌های محتمل:\n- ${reasons.join('\n- ')}\nاقدامات پیشنهادی:\n- ${actions.join('\n- ')}\nتوضیحات تکنسین: ${$('details').value || 'ندارد'}\nیادآوری: خروجی نسخه نمایشی، تشخیص قطعی نیست و نیازمند تأیید فنی است.`;
+        }
+        function renderHistory() {
+            const q = ($('historySearch')?.value || '').trim().toLowerCase(), filter = $('historyFilter')?.value || 'all';
+            const items = getHistory().filter(x => (filter === 'all' || x.severity === filter) && [x.subscriber, x.port, x.ont, x.cause].join(' ').toLowerCase().includes(q));
+            $('history').innerHTML = items.length ? items.slice(0, 30).map(x => `<div class="history-item"><div class="history-meta"><strong>${esc(x.subscriber)} · ${esc(x.cause)}</strong><small>${esc(x.port || 'بدون پورت')} · RX ${Number(x.rx).toFixed(1)} dBm · ${new Date(x.when).toLocaleString('fa-IR')}</small></div><span class="pill">${{ low: 'عادی', medium: 'هشدار', high: 'بحرانی' }[x.severity]}</span></div>`).join('') : '<div class="hint">موردی مطابق جستجو پیدا نشد.</div>';
+        }
+        function updateStats() { const a = getHistory(); $('kTotal').textContent = fa(a.length); $('kHealthy').textContent = fa(a.filter(x => x.severity === 'low').length); $('kWarning').textContent = fa(a.filter(x => x.severity === 'medium').length); $('kCritical').textContent = fa(a.filter(x => x.severity === 'high').length) }
+        function clearHistory() { if (!confirm('تمام سوابق ذخیره‌شده در این مرورگر پاک شوند؟')) return; localStorage.removeItem(STORE_KEY); renderHistory(); updateStats(); $('rxChart').innerHTML = '<div class="hint">پس از چند تحلیل، روند RX نمایش داده می‌شود.</div>' }
+        function renderChart(items) {
+            if (items.length < 2) { $('rxChart').innerHTML = '<div class="hint">برای نمایش روند، حداقل دو تحلیل برای همین شناسه ثبت کنید.</div>'; return }
+            const vals = items.map(x => x.rx), min = Math.min(-30, ...vals), max = Math.max(-8, ...vals), w = 520, h = 112, p = 12;
+            const pts = vals.map((v, i) => `${p + i * (w - 2 * p) / (vals.length - 1)},${h - p - (v - min) / (max - min || 1) * (h - 2 * p)}`).join(' ');
+            $('rxChart').innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="روند توان RX"><polyline points="${pts}" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${pts.split(' ').map(pt => { let [x, y] = pt.split(','); return `<circle cx="${x}" cy="${y}" r="4" fill="#b91c1c"/>` }).join('')}</svg><div class="hint">هر نقطه یک تحلیل ثبت‌شده است؛ نزدیک‌تر شدن به صفر معمولاً به معنی توان دریافتی قوی‌تر است.</div>`
+        }
+        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+        async function copyReport() { if (!lastReport) return; try { await navigator.clipboard.writeText(lastReport); alert('گزارش کپی شد.') } catch (e) { alert('کپی خودکار در این مرورگر در دسترس نیست؛ از چاپ و ذخیره PDF استفاده کنید.') } }
+        renderHistory(); updateStats();
+    </script>
+</body>
+
+</html>
